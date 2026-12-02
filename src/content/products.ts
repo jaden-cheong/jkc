@@ -6,6 +6,46 @@ import type { Collection, Product } from "./types";
 const SPRING_25: Collection = { number: "002", name: "ScribeUp + Mucker", season: "SP25" };
 const UDEMY: Collection = { number: "003", name: "Udemy", season: "25–26" };
 const STAMPED: Collection = { number: "004", name: "Stamped", season: "26" };
+const READING: Collection = { number: "005", name: "Reading list", season: "26" };
+
+// Books: the shelf part of the store. Notes are Jaden's to write; until then a
+// book shows its cover, author and year, and the empty sections stay hidden.
+// Covers are hotlinked from Open Library (covers.openlibrary.org).
+function book(b: {
+  slug: string;
+  number: string;
+  title: string;
+  author: string;
+  year: string;
+  cover: number;
+  summary: string;
+  pairsWith?: string[];
+}): Product {
+  return {
+    kind: "product",
+    slug: b.slug,
+    number: b.number,
+    name: b.title,
+    label: b.author,
+    role: `Novel, ${b.year}`,
+    category: "library",
+    collection: READING,
+    price: { value: "Notes coming soon" },
+    summary: b.summary,
+    details: [],
+    composition: [],
+    sizing: [
+      { label: "Author", value: b.author },
+      { label: "Published", value: b.year },
+    ],
+    care: [],
+    image: {
+      src: `https://covers.openlibrary.org/b/id/${b.cover}-L.jpg`,
+      alt: `Cover of ${b.title} by ${b.author}`,
+    },
+    pairsWith: b.pairsWith ?? [],
+  };
+}
 
 export const products: Product[] = [
   {
@@ -185,4 +225,54 @@ export const products: Product[] = [
     ],
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
+  book({
+    slug: "an-apprenticeship",
+    number: "007",
+    title: "An Apprenticeship or The Book of Pleasures",
+    author: "Clarice Lispector",
+    year: "1969",
+    cover: 7958146,
+    summary: "Two people in Rio slowly learning how to love, and how to be alone first.",
+    pairsWith: ["unbearable-lightness", "anxious-people"],
+  }),
+  book({
+    slug: "anxious-people",
+    number: "008",
+    title: "Anxious People",
+    author: "Fredrik Backman",
+    year: "2019",
+    cover: 13128233,
+    summary: "A botched bank robbery turns into a hostage situation at an apartment viewing.",
+    pairsWith: ["an-apprenticeship", "cats-cradle"],
+  }),
+  book({
+    slug: "unbearable-lightness",
+    number: "009",
+    title: "The Unbearable Lightness of Being",
+    author: "Milan Kundera",
+    year: "1984",
+    cover: 40853,
+    summary: "Four lives in Prague around 1968, and whether a life lived once weighs anything.",
+    pairsWith: ["an-apprenticeship", "cats-cradle"],
+  }),
+  book({
+    slug: "ready-player-one",
+    number: "010",
+    title: "Ready Player One",
+    author: "Ernest Cline",
+    year: "2011",
+    cover: 8185004,
+    summary: "A treasure hunt inside a virtual world, built on 1980s pop culture.",
+    pairsWith: ["stamped", "cats-cradle"],
+  }),
+  book({
+    slug: "cats-cradle",
+    number: "011",
+    title: "Cat's Cradle",
+    author: "Kurt Vonnegut",
+    year: "1963",
+    cover: 14823365,
+    summary: "A writer researching the atomic bomb stumbles toward the end of the world.",
+    pairsWith: ["unbearable-lightness", "anxious-people"],
+  }),
 ];

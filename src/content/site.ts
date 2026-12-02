@@ -4,6 +4,6 @@ export const site = {
   tagline: "Product manager. Specs it, builds it.",
   announcement: "Now open to product roles · New York",
   linkedin: "https://www.linkedin.com/in/jadencheong",
-  // TODO(Jaden): confirm which email should be public before launch.
-  email: "",
+  // The first address is the one "Ask me about this" opens.
+  emails: ["jaden.k.cheong@gmail.com", "jaden@cheongfamily.com"],
 };

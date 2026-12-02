@@ -8,6 +8,7 @@ export const CATEGORIES = [
   { id: "knitwear", label: "Knitwear", meaning: "Built by hand" },
   { id: "accessories", label: "Accessories", meaning: "Frameworks and writing" },
   { id: "archive", label: "Archive", meaning: "Final sale: experiments that failed" },
+  { id: "library", label: "Library", meaning: "Books I've read recently" },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];
@@ -17,6 +18,8 @@ export type Collection = {
   name: string; // "Udemy"
   season: string; // "25–26"
 };
+
+export type Photo = { src: string; alt: string };
 
 export type Product = {
   kind: "product";
@@ -34,6 +37,7 @@ export type Product = {
   sizing: { label: string; value: string }[]; // team, timeline, scope
   care: string[]; // what it taught
   links?: { label: string; href: string }[];
+  image?: Photo; // when set, replaces the numbered placeholder tile
   pairsWith: string[]; // slugs of related products
 };
 
@@ -43,7 +47,8 @@ export type Look = {
   title: string;
   caption: string;
   body: string[];
-  image?: { src: string; alt: string };
+  image?: Photo; // the cover shown on the grid tile
+  gallery?: Photo[]; // the rest of the story, shown on the look's page
   pairsWith: string[];
 };
 
