@@ -2,13 +2,12 @@
 // personal story that sits in the grid between products.
 
 export const CATEGORIES = [
-  { id: "outerwear", label: "Outerwear", meaning: "Flagship case studies" },
-  { id: "tops", label: "Tops", meaning: "Growth and experiments" },
-  { id: "bottoms", label: "Bottoms", meaning: "Strategy and analysis" },
-  { id: "knitwear", label: "Knitwear", meaning: "Built by hand" },
-  { id: "accessories", label: "Accessories", meaning: "Frameworks and writing" },
-  { id: "archive", label: "Archive", meaning: "Final sale: experiments that failed" },
-  { id: "library", label: "Library", meaning: "Books I've read recently" },
+  { id: "conversion", label: "Conversion", meaning: "People who wanted to buy, and what got in the way" },
+  { id: "retention", label: "Activation & Retention", meaning: "People who signed up, then left" },
+  { id: "zero-to-one", label: "New Products (0→1)", meaning: "A problem with no product yet" },
+  { id: "strategy", label: "Strategy & Judgment", meaning: "Decisions that needed a consistent lens" },
+  { id: "didnt-work", label: "What Didn't Work", meaning: "Final sale: bets that lost, and what they taught me" },
+  { id: "reading", label: "Reading", meaning: "Books I've read recently" },
 ] as const;
 
 export type CategoryId = (typeof CATEGORIES)[number]["id"];

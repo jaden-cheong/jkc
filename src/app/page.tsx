@@ -41,13 +41,13 @@ export default function Home() {
               Collection 004 · Winter 2026
             </p>
             <h1 className="text-5xl leading-[0.95] font-medium tracking-tight sm:text-7xl">
-              Each piece is a decision, built and shipped.
+              Every piece started as a problem.
             </h1>
           </div>
           <div className="space-y-6 sm:justify-self-end sm:text-right">
             <p className="max-w-sm text-sm text-paper/85 sm:ml-auto">
-              {site.owner}. {site.tagline} Growth, experimentation and
-              zero-to-one products, merchandised as a store.
+              {site.owner}, product manager. I find where people get stuck,
+              figure out why, and test my way to what fixes it.
             </p>
             <Link
               href="/shop"
