@@ -16,7 +16,7 @@ export function Footer() {
           <p className="eyebrow mb-3 text-muted">Company</p>
           <ul className="space-y-1">
             <li><Link href="/about">About</Link></li>
-            <li><a href="https://github.com/">Source code</a></li>
+            <li><a href="https://github.com/jaden-cheong/jkc">Source code</a></li>
           </ul>
         </div>
         <div>
