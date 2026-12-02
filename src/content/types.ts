@@ -37,6 +37,15 @@ export type Prd = {
   next?: string[];
 };
 
+// Jaden's own review of a project. Stars are how successful Jaden thinks it
+// was; the text says why, and what Jaden would do differently.
+export type Review = {
+  stars: 1 | 2 | 3 | 4 | 5;
+  headline: string;
+  body: string[];
+  differently?: string[];
+};
+
 export type Product = {
   kind: "product";
   slug: string;
@@ -54,6 +63,7 @@ export type Product = {
   care: string[]; // what it taught
   links?: { label: string; href: string }[];
   prd?: Prd; // when set, replaces Details and Composition with a spec
+  review?: Review; // when set, replaces the Care accordion with a review block
   image?: Photo; // when set, replaces the numbered placeholder tile
   gallery?: Photo[]; // screenshots or photos shown on the product page
   galleryTitle?: string; // heading over the gallery; defaults to "In use"

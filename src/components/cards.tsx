@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Item, Look, Product } from "@/content/types";
 import { ProductArt } from "./product-art";
+import { Stars } from "./review";
 
 export function Price({ price }: { price: Product["price"] }) {
   return (
@@ -20,6 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="eyebrow text-muted">{product.label}</p>
         <p className="text-sm">{product.name}</p>
         <Price price={product.price} />
+        {product.review && <Stars value={product.review.stars} size="text-xs" />}
       </div>
     </Link>
   );

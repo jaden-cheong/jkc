@@ -122,6 +122,15 @@ export const products: Product[] = [
       outcome: ["Live at openstamped.com, with 100+ product decisions logged along the way."],
       next: ["Measure wave-1 usage: do people come back to backfill past their first 10 cities?"],
     },
+    review: {
+      stars: 4,
+      headline: "The process is the product, for now",
+      body: [
+        "Killing two versions on purpose and testing ratings before building them saved weeks. It's live, and every big call is written down.",
+        "It loses a star because it hasn't been proven with real usage yet. Until wave-1 results are in, it's a well-reasoned bet.",
+      ],
+      differently: ["Put the first version in front of real users sooner, before polishing the ranking flow."],
+    },
     pairsWith: ["ai-diligence-framework", "empty-cart-recs"],
   },
   {
@@ -185,6 +194,14 @@ export const products: Product[] = [
       outcome: [
         "About +4% checkout intent and +2% net GMV in measured markets, both statistically significant. Roughly $3M in annualized GMV.",
       ],
+    },
+    review: {
+      stars: 5,
+      headline: "Cheapest test, real money",
+      body: [
+        "Reusing an existing unit answered the question in weeks instead of quarters, and the result was statistically significant on GMV, not just clicks.",
+      ],
+      differently: ["Plan the follow-up (a cart-specific model or richer discovery) before the V0 ships, so the win compounds."],
     },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
@@ -261,6 +278,15 @@ export const products: Product[] = [
         "Shipped on time, with a $100K+ lift in consumer GMV over the one-week campaign. The format was reused for later campaigns.",
       ],
     },
+    review: {
+      stars: 4,
+      headline: "On time, on the biggest week",
+      body: [
+        "It shipped on a date that couldn't move, lifted GMV, and the format was reused for later campaigns. The real win was getting design and engineering to the same answer.",
+        "One star off because a one-week campaign can't support a clean causal read.",
+      ],
+      differently: ["Agree on the success metric and its measurement plan before the build, not during the campaign."],
+    },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   {
@@ -330,6 +356,15 @@ export const products: Product[] = [
         "+15% 30-day retention from the onboarding work. The cancellation fallback became the default cancellation experience.",
       ],
     },
+    review: {
+      stars: 4,
+      headline: "Small changes, real retention",
+      body: [
+        "Watching session recordings changed the diagnosis from intent to unfamiliarity, and the fix followed from that. Retention moved, and the fallback became the default.",
+        "One star off because the cancellation work never had mature measurement behind it.",
+      ],
+      differently: ["Instrument the cancellation fallback from day one, so its impact can be stated, not just described."],
+    },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -366,6 +401,13 @@ export const products: Product[] = [
       },
     ],
     image: { src: "/products/tiles/ai-diligence-framework.webp", alt: "The seven-question diligence framework" },
+    review: {
+      stars: 4,
+      headline: "A lens I still use",
+      body: [
+        "Hands-on QA of agentic tools showed that trust and workflow fit break long before the demo does. The framework fed partner memos and a $6.5M decision.",
+      ],
+    },
     pairsWith: ["stamped"],
   },
   {
@@ -426,6 +468,14 @@ export const products: Product[] = [
         "Trial starts fell about 2%, statistically significant, and post-landing drop-off rose. The treatment was rolled back.",
       ],
       next: ["Test reassurance, information and visual continuity one at a time, so a loss can say which assumption was wrong."],
+    },
+    review: {
+      stars: 2,
+      headline: "Lost, and worth it",
+      body: [
+        "The treatment lost, significantly, and was rolled back. Two stars for the result, but it changed how I design experiments more than any win.",
+      ],
+      differently: ["Test reassurance, information and visual continuity separately, so a loss can say which one was wrong."],
     },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },

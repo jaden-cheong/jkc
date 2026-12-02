@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Grid, Price } from "@/components/cards";
 import { ProductArt } from "@/components/product-art";
 import { PrdDoc } from "@/components/prd";
+import { ReviewBlock, Stars } from "@/components/review";
 import { site } from "@/content/site";
 import { categoryLabel, getProduct, getRelated, products } from "@/lib/store";
 
@@ -47,6 +48,11 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           <h1 className="mt-2 text-3xl font-medium tracking-tight">{product.name}</h1>
           <p className="mt-1 text-sm text-muted">{product.role}</p>
           <div className="mt-4 text-base"><Price price={product.price} /></div>
+          {product.review && (
+            <a href="#review" className="mt-2 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
+              <Stars value={product.review.stars} size="text-sm" /> 1 review
+            </a>
+          )}
           <p className="mt-6 text-sm leading-relaxed">{product.summary}</p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -89,7 +95,7 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
                 </dl>
               </Accordion>
             )}
-            {product.care.length > 0 && (
+            {!product.review && product.care.length > 0 && (
               <Accordion title="Care">
                 {product.care.map((t) => <p key={t}>{t}</p>)}
               </Accordion>
@@ -132,6 +138,8 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           )}
         </section>
       )}
+
+      <ReviewBlock product={product} />
 
       {related.length > 0 && (
         <section className="mt-24">
