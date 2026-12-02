@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { FILTERS, isFilterId, itemsFor } from "@/lib/store";
 import { Grid } from "./cards";
 
-// Reads the filter from the URL (?category=knitwear) so a filtered view is a
+// Reads the filter from the URL (?category=conversion) so a filtered view is a
 // link you can send to someone.
 export function ShopBrowser() {
   const param = useSearchParams().get("category");
@@ -30,7 +30,7 @@ export function ShopBrowser() {
       {items.length ? (
         <Grid items={items} />
       ) : (
-        <p className="py-24 text-center text-sm text-muted">New pieces arriving soon.</p>
+        <p className="py-24 text-center text-sm text-muted">More arriving soon.</p>
       )}
     </>
   );

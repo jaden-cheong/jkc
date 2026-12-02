@@ -37,7 +37,7 @@ export function ProductArt({ product, large = false, hover = false }: { product:
         <div className="absolute inset-0 hidden flex-col justify-end bg-ink p-4 text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:flex">
           <span className="eyebrow mb-auto text-paper/60">{product.number}</span>
           <p className="text-base leading-snug">{product.summary}</p>
-          <span className="eyebrow mt-4 text-paper/60">View piece →</span>
+          <span className="eyebrow mt-4 text-paper/60">View →</span>
         </div>
       )}
     </div>

@@ -8,7 +8,7 @@ export const contentType = "image/png";
 export default function Image() {
   return tagCard({
     eyebrow: site.owner,
-    title: "Each piece is a decision, built and shipped.",
+    title: "Every piece started as a problem.",
     footer: site.announcement,
   });
 }
