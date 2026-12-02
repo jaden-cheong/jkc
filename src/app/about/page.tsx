@@ -34,7 +34,7 @@ export default function AboutPage() {
           My work spans consumer growth at Udemy, fintech at ScribeUp, AI diligence at Mucker Capital, economic strategy at PwC, and a product I build myself. The pattern is the same everywhere: understand the system, find the leverage point, make the decision legible, and move from ambiguity to evidence.
         </p>
         <p className="mt-4 max-w-prose text-sm leading-relaxed">
-          This site is a product too. It&apos;s built in Next.js, designed after the stores I like, and its source code is public.
+          This site is a product too, built with AI and designed after the stores I like.
         </p>
       </section>
       <section className="space-y-12">
