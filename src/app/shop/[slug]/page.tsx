@@ -6,6 +6,7 @@ import { Grid, Price } from "@/components/cards";
 import { ProductArt } from "@/components/product-art";
 import { PrdDoc } from "@/components/prd";
 import { ReviewBlock, Stars } from "@/components/review";
+import { AddToBag } from "@/components/bag-ui";
 import { site } from "@/content/site";
 import { categoryLabel, getProduct, getRelated, products } from "@/lib/store";
 
@@ -56,7 +57,8 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           <p className="mt-6 text-sm leading-relaxed">{product.summary}</p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={ask} className="eyebrow border border-ink bg-ink px-6 py-3 text-paper hover:bg-paper hover:text-ink">
+            <AddToBag from={product.slug} />
+            <a href={ask} className="eyebrow border border-ink px-6 py-3 hover:bg-ink hover:text-paper">
               Ask me about this
             </a>
             {product.links?.map((l) => (

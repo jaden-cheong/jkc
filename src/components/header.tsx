@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { site } from "@/content/site";
+import { BagLink } from "./bag-ui";
 
-const NAV = [
+const NAV: { href: string; label: string; wide?: boolean }[] = [
   { href: "/shop", label: "Shop" },
   { href: "/lookbook", label: "Lookbook" },
   { href: "/about", label: "About" },
-  { href: "/appointments", label: "Appointments" },
+  { href: "/appointments", label: "Appointments", wide: true },
 ];
 
 export function Header() {
@@ -16,12 +17,13 @@ export function Header() {
         <Link href="/" className="text-lg font-semibold tracking-[0.3em]">
           {site.label}
         </Link>
-        <nav className="eyebrow flex gap-4 sm:gap-8">
+        <nav className="eyebrow flex gap-3 sm:gap-8">
           {NAV.map((n) => (
-            <Link key={n.href} href={n.href} className="hover:underline underline-offset-4">
+            <Link key={n.href} href={n.href} className={`hover:underline underline-offset-4 ${n.wide ? "hidden sm:inline" : ""}`}>
               {n.label}
             </Link>
           ))}
+          <BagLink />
         </nav>
       </div>
     </header>
