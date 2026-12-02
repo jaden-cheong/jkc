@@ -19,7 +19,7 @@ export type Collection = {
   season: string; // "25–26"
 };
 
-export type Photo = { src: string; alt: string };
+export type Photo = { src: string; alt: string; caption?: string };
 
 export type Product = {
   kind: "product";
@@ -38,6 +38,7 @@ export type Product = {
   care: string[]; // what it taught
   links?: { label: string; href: string }[];
   image?: Photo; // when set, replaces the numbered placeholder tile
+  gallery?: Photo[]; // screenshots or photos shown on the product page
   pairsWith: string[]; // slugs of related products
 };
 

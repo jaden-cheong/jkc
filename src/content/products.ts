@@ -82,6 +82,15 @@ export const products: Product[] = [
       "Size a risk before acting on it.",
     ],
     links: [{ label: "Visit openstamped.com", href: "https://www.openstamped.com" }],
+    image: { src: "/products/stamped/list.webp", alt: "Stamped: a ranked list of cities with scores" },
+    gallery: [
+      { src: "/products/stamped/add-cities.webp", alt: "Picking cities you've been to from a grid", caption: "Onboarding: pick up to 10 cities to start" },
+      { src: "/products/stamped/compare.webp", alt: "Two city cards side by side: Singapore and Paris", caption: "Head-to-head: which do you prefer?" },
+      { src: "/products/stamped/result.webp", alt: "Singapore landed at number 2 of 10 ranked cities", caption: "The comparison places the city in your list" },
+      { src: "/products/stamped/city-details.webp", alt: "Tags for what a city was good for, who you went with, and when", caption: "Optional context: tags, company, date" },
+      { src: "/products/stamped/list.webp", alt: "A ranked list of cities with scores", caption: "Your list, ranked" },
+      { src: "/products/stamped/profile.webp", alt: "Profile with followers and a Compare list (names blurred)", caption: "Profile and Compare, the social layer" },
+    ],
     pairsWith: ["ai-diligence-framework", "empty-cart-recs"],
   },
   {
