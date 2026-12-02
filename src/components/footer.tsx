@@ -9,6 +9,9 @@ export function Footer() {
           <p className="eyebrow mb-3 text-muted">Client services</p>
           <ul className="space-y-1">
             <li><Link href="/appointments">Book an appointment</Link></li>
+            {site.emails.map((email) => (
+              <li key={email}><a href={`mailto:${email}`}>{email}</a></li>
+            ))}
             <li><a href={site.linkedin}>LinkedIn</a></li>
           </ul>
         </div>

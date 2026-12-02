@@ -31,9 +31,7 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
   const product = getProduct((await props.params).slug);
   if (!product) notFound();
   const related = getRelated(product);
-  const ask = site.email
-    ? `mailto:${site.email}?subject=${encodeURIComponent(`About ${product.name}`)}`
-    : site.linkedin;
+  const ask = `mailto:${site.emails[0]}?subject=${encodeURIComponent(`About ${product.name}`)}`;
 
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-8">
@@ -60,26 +58,35 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
             ))}
           </div>
 
+          {/* Sections with nothing in them yet (book notes, for now) stay hidden. */}
           <div className="mt-8 border-b border-line">
-            <Accordion title="Details" open>
-              {product.details.map((t) => <p key={t}>{t}</p>)}
-            </Accordion>
-            <Accordion title="Composition">
-              {product.composition.map((t) => <p key={t}>{t}</p>)}
-            </Accordion>
-            <Accordion title="Sizing">
-              <dl className="grid grid-cols-[7rem_1fr] gap-y-2">
-                {product.sizing.map((s) => (
-                  <div key={s.label} className="contents">
-                    <dt className="text-muted">{s.label}</dt>
-                    <dd>{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </Accordion>
-            <Accordion title="Care">
-              {product.care.map((t) => <p key={t}>{t}</p>)}
-            </Accordion>
+            {product.details.length > 0 && (
+              <Accordion title="Details" open>
+                {product.details.map((t) => <p key={t}>{t}</p>)}
+              </Accordion>
+            )}
+            {product.composition.length > 0 && (
+              <Accordion title="Composition">
+                {product.composition.map((t) => <p key={t}>{t}</p>)}
+              </Accordion>
+            )}
+            {product.sizing.length > 0 && (
+              <Accordion title="Sizing" open={product.details.length === 0}>
+                <dl className="grid grid-cols-[7rem_1fr] gap-y-2">
+                  {product.sizing.map((s) => (
+                    <div key={s.label} className="contents">
+                      <dt className="text-muted">{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Accordion>
+            )}
+            {product.care.length > 0 && (
+              <Accordion title="Care">
+                {product.care.map((t) => <p key={t}>{t}</p>)}
+              </Accordion>
+            )}
           </div>
           <p className="mt-4 font-mono text-xs text-muted">
             Style ID {product.collection.number}-{product.number} · {product.collection.name} {product.collection.season}
