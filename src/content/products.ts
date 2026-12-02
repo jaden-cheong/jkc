@@ -120,6 +120,14 @@ export const products: Product[] = [
       { label: "Scope", value: "Consumer marketplace cart, 185M monthly visits" },
     ],
     care: ["Earn complexity. Infrastructure and polish follow validated behavior, not the other way round."],
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/udemy/empty-cart.webp",
+        alt: "Udemy's empty cart page with a 'Learners are viewing' course carousel",
+        caption: "The empty cart with a recommendation unit, as it looks on udemy.com today. The live page may have changed since my version shipped.",
+      },
+    ],
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -148,6 +156,25 @@ export const products: Product[] = [
       { label: "Scope", value: "Primary converting page, peak-revenue week" },
     ],
     care: ["Find what each function is truly protecting, then build the path that protects the shared outcome."],
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/udemy/bfcm-hero.webp",
+        alt: "The Udemy Black Friday and Cyber Monday Sale page: hero and five numbered hot topics",
+        caption: "One message up top, then five numbered topics instead of a wall of offers.",
+      },
+      {
+        src: "/products/udemy/bfcm-bundle.webp",
+        alt: "A topic section with a two-course bundle and an Add all to cart button",
+        caption: "Each topic leads with a bundle, built from the existing course and bundle components.",
+      },
+      {
+        src: "/products/udemy/bfcm-plan.webp",
+        alt: "A Personal Plan subscription banner at the end of the page",
+        caption: "The subscription path closes the page, for learners who want more than one course.",
+      },
+    ],
+    galleryNote: "Udemy's campaign page as it looks today, which may differ from the version that shipped in 2025. Instructor and model photos blurred.",
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   {
@@ -176,6 +203,20 @@ export const products: Product[] = [
       { label: "Scope", value: "Series A fintech, bank-partner onboarding" },
     ],
     care: ["Perceived effort matters as much as actual effort. Say how long something will take."],
+    galleryTitle: "Sketches",
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/scribeup.webp",
+        alt: "Flow sketch: cancellation before (dead end) and after (transparent fallback)",
+        caption: "Cancellation, before and after. A sketch of the change, not the shipped UI.",
+      },
+      {
+        src: "/products/scribeup-onboarding.webp",
+        alt: "Flow sketch: onboarding from a bank portal, before and after the contextual tour",
+        caption: "Onboarding from a bank portal, before and after.",
+      },
+    ],
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -202,6 +243,15 @@ export const products: Product[] = [
       { label: "Scope", value: "AI and B2B SaaS, $70M and $240M funds" },
     ],
     care: ["AI adoption fails at trust and workflow fit far more often than at the demo."],
+    galleryTitle: "The framework",
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/diligence.webp",
+        alt: "The seven questions: time-to-value, output reliability, onboarding friction, trust, workflow stickiness, adoption risk, defensibility",
+        caption: "The seven questions I asked of every AI product.",
+      },
+    ],
     pairsWith: ["stamped"],
   },
   {
@@ -231,6 +281,19 @@ export const products: Product[] = [
     care: [
       "Sign-in is a completion task, not another persuasion moment.",
       "Isolate assumptions before combining them.",
+    ],
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/udemy/auth-start.webp",
+        alt: "A Udemy course page with the 'Start subscription' panel",
+        caption: "Where the flow starts: a learner clicks “Start subscription” on a course page.",
+      },
+      {
+        src: "/products/udemy/auth-signup.webp",
+        alt: "Udemy's generic 'Sign up with email' page",
+        caption: "The sign-up step the test tried to replace with a contextual screen. The treatment lost, so this generic version is what's live.",
+      },
     ],
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },

@@ -39,6 +39,9 @@ export type Product = {
   links?: { label: string; href: string }[];
   image?: Photo; // when set, replaces the numbered placeholder tile
   gallery?: Photo[]; // screenshots or photos shown on the product page
+  galleryTitle?: string; // heading over the gallery; defaults to "In use"
+  galleryLayout?: "strip" | "grid"; // strip for phone screens, grid for wide shots
+  galleryNote?: string; // one line under the gallery heading, e.g. provenance
   pairsWith: string[]; // slugs of related products
 };
 

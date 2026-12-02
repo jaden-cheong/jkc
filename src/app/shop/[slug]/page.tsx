@@ -97,17 +97,31 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
 
       {product.gallery && product.gallery.length > 0 && (
         <section className="mt-24">
-          <h2 className="eyebrow mb-8">In use</h2>
-          <ul className="flex snap-x items-start gap-6 overflow-x-auto pb-4">
-            {product.gallery.map((shot) => (
-              <li key={shot.src} className="w-[70vw] shrink-0 snap-start sm:w-[300px]">
-                <div className="relative aspect-[3/4] bg-tile">
-                  <Image src={shot.src} alt={shot.alt} fill sizes="300px" className="object-contain p-6 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]" />
-                </div>
-                {shot.caption && <p className="mt-3 text-sm text-muted">{shot.caption}</p>}
-              </li>
-            ))}
-          </ul>
+          <h2 className={`eyebrow ${product.galleryNote ? "mb-2" : "mb-8"}`}>{product.galleryTitle ?? "In use"}</h2>
+          {product.galleryNote && <p className="mb-8 text-sm text-muted">{product.galleryNote}</p>}
+          {product.galleryLayout === "grid" ? (
+            <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2">
+              {product.gallery.map((shot) => (
+                <li key={shot.src}>
+                  <div className="border border-line bg-white">
+                    <Image src={shot.src} alt={shot.alt} width={1600} height={940} sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full" />
+                  </div>
+                  {shot.caption && <p className="mt-3 text-sm text-muted">{shot.caption}</p>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="flex snap-x items-start gap-6 overflow-x-auto pb-4">
+              {product.gallery.map((shot) => (
+                <li key={shot.src} className="w-[70vw] shrink-0 snap-start sm:w-[300px]">
+                  <div className="relative aspect-[3/4] bg-tile">
+                    <Image src={shot.src} alt={shot.alt} fill sizes="300px" className="object-contain p-6 drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]" />
+                  </div>
+                  {shot.caption && <p className="mt-3 text-sm text-muted">{shot.caption}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 
