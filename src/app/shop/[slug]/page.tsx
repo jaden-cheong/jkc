@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Grid, Price } from "@/components/cards";
 import { ProductArt } from "@/components/product-art";
+import { PrdDoc } from "@/components/prd";
 import { site } from "@/content/site";
 import { categoryLabel, getProduct, getRelated, products } from "@/lib/store";
 
@@ -61,17 +62,22 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
 
           {/* Sections with nothing in them yet (book notes, for now) stay hidden. */}
           <div className="mt-8 border-b border-line">
-            {product.details.length > 0 && (
+            {product.prd && (
+              <a href="#spec" className="flex items-center justify-between border-t border-line py-4 eyebrow hover:text-accent">
+                Read the spec <span className="text-base">↓</span>
+              </a>
+            )}
+            {!product.prd && product.details.length > 0 && (
               <Accordion title="Details" open>
                 {product.details.map((t) => <p key={t}>{t}</p>)}
               </Accordion>
             )}
-            {product.composition.length > 0 && (
+            {!product.prd && product.composition.length > 0 && (
               <Accordion title="Composition">
                 {product.composition.map((t) => <p key={t}>{t}</p>)}
               </Accordion>
             )}
-            {product.sizing.length > 0 && (
+            {!product.prd && product.sizing.length > 0 && (
               <Accordion title="Sizing" open={product.details.length === 0}>
                 <dl className="grid grid-cols-[7rem_1fr] gap-y-2">
                   {product.sizing.map((s) => (
@@ -94,6 +100,8 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           </p>
         </div>
       </div>
+
+      <PrdDoc product={product} />
 
       {product.gallery && product.gallery.length > 0 && (
         <section className="mt-24">

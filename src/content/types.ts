@@ -21,6 +21,22 @@ export type Collection = {
 
 export type Photo = { src: string; alt: string; caption?: string };
 
+// A product page can carry a short PRD. Every section is optional, and a
+// section with nothing in it doesn't render, so a thin project never shows
+// empty headings.
+export type Prd = {
+  status: "Live" | "Shipped" | "Rolled back" | "In progress";
+  problem: string[];
+  hypothesis?: string;
+  users?: string[];
+  goals?: { goal: string; metric?: string }[];
+  solution?: string[];
+  alternatives?: { option: string; verdict: string }[];
+  risks?: string[];
+  outcome?: string[];
+  next?: string[];
+};
+
 export type Product = {
   kind: "product";
   slug: string;
@@ -37,6 +53,7 @@ export type Product = {
   sizing: { label: string; value: string }[]; // team, timeline, scope
   care: string[]; // what it taught
   links?: { label: string; href: string }[];
+  prd?: Prd; // when set, replaces Details and Composition with a spec
   image?: Photo; // when set, replaces the numbered placeholder tile
   gallery?: Photo[]; // screenshots or photos shown on the product page
   galleryTitle?: string; // heading over the gallery; defaults to "In use"

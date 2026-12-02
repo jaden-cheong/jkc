@@ -91,6 +91,37 @@ export const products: Product[] = [
       { src: "/products/stamped/list.webp", alt: "A ranked list of cities with scores", caption: "Your list, ranked" },
       { src: "/products/stamped/profile.webp", alt: "Profile with followers and a Compare list (names blurred)", caption: "Profile and Compare, the social layer" },
     ],
+    prd: {
+      status: "Live",
+      problem: [
+        "After a solo trip to Iceland, friends kept asking which stops were worth it, even with Reddit and every guide a search away. People trust recommendations from someone whose taste they know.",
+        "Can that behavior become a product, the way Beli did it for restaurants?",
+      ],
+      users: [
+        "Travelers who get asked for recommendations, and want a quick way to share their taste.",
+        "Friends planning a trip, who want advice from someone whose taste matches theirs.",
+      ],
+      goals: [
+        { goal: "Get a new user to a useful ranking fast", metric: "First run: ~10 cities in under 2 min" },
+        { goal: "Collect enough comparisons to match people by taste", metric: "~30 shared-eligible cities per person" },
+        { goal: "Keep the raw signal for a future similarity model", metric: "Every pairwise judgement stored" },
+      ],
+      solution: [
+        "Rank cities you've been to with head-to-head comparisons, then see a match score with people whose taste is close to yours.",
+        "The first run ranks about 10 cities, and the rest backfill over time. Every comparison is stored with a timestamp, because a sorted list can't be turned back into the judgements that made it.",
+      ],
+      alternatives: [
+        { option: "A single score per city", verdict: "Cut. Too infrequent to use and too costly to input." },
+        { option: "Ranking individual spots instead of cities", verdict: "Cut. Friends rarely share enough spots to compare." },
+        { option: "Multi-dimension ratings", verdict: "Cut after a variance test. 10 of 13 dimensions were consensus, not taste." },
+      ],
+      risks: [
+        "Ranking 30 cities in one sitting takes about 8 minutes, which is too long for a first session.",
+        "A match score built on too few shared cities would look confident and be wrong, so it's gated until there's enough data.",
+      ],
+      outcome: ["Live at openstamped.com, with 100+ product decisions logged along the way."],
+      next: ["Measure wave-1 usage: do people come back to backfill past their first 10 cities?"],
+    },
     pairsWith: ["ai-diligence-framework", "empty-cart-recs"],
   },
   {
@@ -129,6 +160,32 @@ export const products: Product[] = [
       },
     ],
     image: { src: "/products/tiles/empty-cart-recs.webp", alt: "Udemy's empty cart with a recommendation unit" },
+    prd: {
+      status: "Shipped",
+      problem: [
+        "About 1 in 5 users reached an empty cart, and only about 5% of them went on to add another course. The empty cart was a dead end.",
+      ],
+      hypothesis: "A credible path back to discovery would lift browsing, checkout intent and GMV.",
+      users: [
+        "Signed-in learners who emptied their cart or arrived with nothing in it.",
+        "Anonymous visitors in the same spot, with less history to personalize on.",
+      ],
+      goals: [
+        { goal: "Turn the empty cart into a route back to discovery", metric: "Checkout intent" },
+        { goal: "Grow revenue, not just clicks", metric: "Net GMV, measured markets" },
+      ],
+      solution: [
+        "Reuse an existing recommendation unit as the V0: personalized for signed-in learners, generic for anonymous ones. It was the cheapest test that still answered the question.",
+      ],
+      alternatives: [
+        { option: "A new cart-specific recommendation model", verdict: "Not for V0. Expensive to build before knowing the surface works." },
+        { option: "The existing model with bespoke UI", verdict: "Not for V0. Design cost without new learning." },
+        { option: "A richer discovery experience", verdict: "Later, if the V0 proved the behavior." },
+      ],
+      outcome: [
+        "About +4% checkout intent and +2% net GMV in measured markets, both statistically significant. Roughly $3M in annualized GMV.",
+      ],
+    },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -177,6 +234,33 @@ export const products: Product[] = [
     ],
     galleryNote: "Udemy's campaign page as it looks today, which may differ from the version that shipped in 2025. Instructor and model photos blurred.",
     image: { src: "/products/tiles/bfcm-destination.webp", alt: "The Udemy Black Friday and Cyber Monday Sale page" },
+    prd: {
+      status: "Shipped",
+      problem: [
+        "Black Friday and Cyber Monday is Udemy's biggest week. The sale journey had too many messages and too many decisions for learners who already intended to buy.",
+      ],
+      users: ["High-intent learners arriving during the sale, many ready to buy more than one course."],
+      goals: [
+        { goal: "Make the sale page simpler to act on" },
+        { goal: "Grow revenue in the peak week", metric: "Consumer GMV over the campaign week" },
+        { goal: "Ship on a date that couldn't move", metric: "Live for BFCM 2025" },
+      ],
+      solution: [
+        "A distinct page structure and merchandising sequence: one message up top, five numbered topics that each lead with a bundle, and a subscription path to close.",
+        "Built on existing course, bundle, subscription and discovery components, so engineering risk stayed low on a fixed date.",
+      ],
+      alternatives: [
+        { option: "A fully custom campaign build", verdict: "Distinctive, but new infrastructure on a date that couldn't move." },
+        { option: "Existing components with no new structure", verdict: "Safe, but it wouldn't fix the cluttered journey." },
+      ],
+      risks: [
+        "Fixed launch date at peak traffic, on the page that converts the most in the year.",
+        "Design and engineering were each protecting something real: a distinct experience and low infrastructure risk.",
+      ],
+      outcome: [
+        "Shipped on time, with a $100K+ lift in consumer GMV over the one-week campaign. The format was reused for later campaigns.",
+      ],
+    },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   {
@@ -220,6 +304,32 @@ export const products: Product[] = [
       },
     ],
     image: { src: "/products/tiles/scribeup-onboarding.webp", alt: "Sketch of the cancellation flow, before and after" },
+    prd: {
+      status: "Shipped",
+      problem: [
+        "Users arriving through bank portals didn't understand what ScribeUp did and left quickly. Session recordings showed unfamiliarity, not intent, was the problem.",
+        "Cancellation had its own black box. Some providers couldn't support one-click cancellation, and users couldn't tell how much work the fallback would take.",
+      ],
+      users: [
+        "Bank customers meeting ScribeUp for the first time inside their bank's portal.",
+        "Subscribers trying to cancel with a provider that doesn't support one-click cancellation.",
+      ],
+      goals: [
+        { goal: "Help new users understand the product where they land", metric: "30-day retention" },
+        { goal: "Make cancellation effort visible before users commit", metric: "Fallback adopted as default" },
+      ],
+      solution: [
+        "Onboarding became a contextual tour that explained value where users landed.",
+        "For unsupported providers, a transparent fallback showed the required fields and expected time to complete, instead of a dead end.",
+      ],
+      alternatives: [
+        { option: "Leave unsupported providers as a dead end", verdict: "The status quo. It hid the effort and broke trust." },
+      ],
+      risks: ["A partner-dependent funnel: the bank owned the entry point, so the product could only change what happened after it."],
+      outcome: [
+        "+15% 30-day retention from the onboarding work. The cancellation fallback became the default cancellation experience.",
+      ],
+    },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -300,6 +410,23 @@ export const products: Product[] = [
       },
     ],
     image: { src: "/products/tiles/contextual-auth-test.webp", alt: "Udemy's Start subscription panel" },
+    prd: {
+      status: "Rolled back",
+      problem: [
+        "About 81% of users dropped between the Personal Plan call-to-action and checkout. Only about 55% made it through sign-in to see checkout at all.",
+      ],
+      hypothesis: "A contextual sign-in screen would keep the journey continuous and reinforce the plan's value.",
+      users: ["Signed-out learners who clicked Start subscription on a course page."],
+      goals: [{ goal: "Get more learners from the call-to-action into a trial", metric: "Trial starts" }],
+      solution: ["Replace the generic sign-up page with a contextual screen that carried the plan's value into sign-in."],
+      risks: [
+        "The treatment bundled three assumptions into one change: reassurance, information and visual continuity.",
+      ],
+      outcome: [
+        "Trial starts fell about 2%, statistically significant, and post-landing drop-off rose. The treatment was rolled back.",
+      ],
+      next: ["Test reassurance, information and visual continuity one at a time, so a loss can say which assumption was wrong."],
+    },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   book({
