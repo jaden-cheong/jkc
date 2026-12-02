@@ -13,18 +13,21 @@ export function Header() {
   return (
     <header className="sticky top-0 z-10 bg-paper/95 backdrop-blur">
       <div className="eyebrow bg-ink py-2 text-center text-paper">{site.announcement}</div>
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 border-b border-line px-4 py-4 sm:px-8">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-6 border-b border-line px-4 py-4 sm:gap-12 sm:px-8">
         <Link href="/" className="text-lg font-semibold tracking-[0.3em]">
           {site.label}
         </Link>
+        {/* Section links sit on the left beside the wordmark; Bag stays on the far right, where carts usually live. */}
         <nav className="eyebrow flex gap-3 sm:gap-8">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={`hover:underline underline-offset-4 ${n.wide ? "hidden sm:inline" : ""}`}>
               {n.label}
             </Link>
           ))}
-          <BagLink />
         </nav>
+        <div className="eyebrow ml-auto">
+          <BagLink />
+        </div>
       </div>
     </header>
   );
