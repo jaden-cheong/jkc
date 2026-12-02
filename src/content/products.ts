@@ -128,6 +128,7 @@ export const products: Product[] = [
         caption: "The empty cart with a recommendation unit, as it looks on udemy.com today. The live page may have changed since my version shipped.",
       },
     ],
+    image: { src: "/products/tiles/empty-cart-recs.webp", alt: "Udemy's empty cart with a recommendation unit" },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -175,6 +176,7 @@ export const products: Product[] = [
       },
     ],
     galleryNote: "Udemy's campaign page as it looks today, which may differ from the version that shipped in 2025. Instructor and model photos blurred.",
+    image: { src: "/products/tiles/bfcm-destination.webp", alt: "The Udemy Black Friday and Cyber Monday Sale page" },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   {
@@ -217,6 +219,7 @@ export const products: Product[] = [
         caption: "Onboarding from a bank portal, before and after.",
       },
     ],
+    image: { src: "/products/tiles/scribeup-onboarding.webp", alt: "Sketch of the cancellation flow, before and after" },
     pairsWith: ["contextual-auth-test", "bfcm-destination"],
   },
   {
@@ -252,6 +255,7 @@ export const products: Product[] = [
         caption: "The seven questions I asked of every AI product.",
       },
     ],
+    image: { src: "/products/tiles/ai-diligence-framework.webp", alt: "The seven-question diligence framework" },
     pairsWith: ["stamped"],
   },
   {
@@ -295,6 +299,7 @@ export const products: Product[] = [
         caption: "The sign-up step the test tried to replace with a contextual screen. The treatment lost, so this generic version is what's live.",
       },
     ],
+    image: { src: "/products/tiles/contextual-auth-test.webp", alt: "Udemy's Start subscription panel" },
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   book({
