@@ -15,7 +15,7 @@ export function Price({ price }: { price: Product["price"] }) {
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/shop/${product.slug}`} className="group block">
-      <ProductArt product={product} />
+      <ProductArt product={product} hover />
       <div className="mt-3 space-y-1">
         <p className="eyebrow text-muted">{product.label}</p>
         <p className="text-sm">{product.name}</p>
@@ -30,7 +30,11 @@ export function LookCard({ look }: { look: Look }) {
     <Link href={`/lookbook/${look.slug}`} className="group block">
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-ink">
         {look.image && (
-          <Image src={look.image.src} alt={look.image.alt} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+          <Image src={look.image.src} alt={look.image.alt} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
+        )}
+        {/* Hover swap, like a store's second product shot: the next photo in the story. */}
+        {look.gallery?.[0] && (
+          <Image src={look.gallery[0].src} alt="" fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         )}
       </div>
       <div className="mt-3 space-y-1">

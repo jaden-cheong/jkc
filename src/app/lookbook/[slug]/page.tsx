@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Grid } from "@/components/cards";
@@ -7,6 +8,12 @@ import { getProduct, looks } from "@/lib/store";
 export function generateStaticParams() {
   // A placeholder keeps the route valid while there are no looks yet.
   return looks.length ? looks.map((l) => ({ slug: l.slug })) : [{ slug: "_" }];
+}
+
+export async function generateMetadata(props: PageProps<"/lookbook/[slug]">): Promise<Metadata> {
+  const { slug } = await props.params;
+  const look = looks.find((l) => l.slug === slug);
+  return look ? { title: look.title, description: look.caption } : {};
 }
 
 export default async function LookPage(props: PageProps<"/lookbook/[slug]">) {

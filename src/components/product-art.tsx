@@ -3,7 +3,7 @@ import { categoryLabel } from "@/lib/store";
 
 // With an image (a book cover, say), the product sits on the tile like a flat
 // lay. Without one, it's a plain tile with the style number, like a garment tag.
-export function ProductArt({ product, large = false }: { product: Product; large?: boolean }) {
+export function ProductArt({ product, large = false, hover = false }: { product: Product; large?: boolean; hover?: boolean }) {
   if (product.image) {
     return (
       <div className="relative flex aspect-[2/3] w-full items-center justify-center overflow-hidden bg-tile p-[14%] transition-colors duration-300 group-hover:bg-[#e2dfd6]">
@@ -32,6 +32,14 @@ export function ProductArt({ product, large = false }: { product: Product; large
       <span className="eyebrow">
         {product.collection.number} · {product.collection.name}
       </span>
+      {hover && (
+        // The "back of the tag": on hover, the tile flips to the one-line pitch.
+        <div className="absolute inset-0 hidden flex-col justify-end bg-ink p-4 text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:flex">
+          <span className="eyebrow mb-auto text-paper/60">{product.number}</span>
+          <p className="text-base leading-snug">{product.summary}</p>
+          <span className="eyebrow mt-4 text-paper/60">View piece →</span>
+        </div>
+      )}
     </div>
   );
 }
