@@ -1,0 +1,50 @@
+// The store's content model. Every "product" is a project; every "look" is a
+// personal story that sits in the grid between products.
+
+export const CATEGORIES = [
+  { id: "outerwear", label: "Outerwear", meaning: "Flagship case studies" },
+  { id: "tops", label: "Tops", meaning: "Growth and experiments" },
+  { id: "bottoms", label: "Bottoms", meaning: "Strategy and analysis" },
+  { id: "knitwear", label: "Knitwear", meaning: "Built by hand" },
+  { id: "accessories", label: "Accessories", meaning: "Frameworks and writing" },
+  { id: "archive", label: "Archive", meaning: "Final sale: experiments that failed" },
+] as const;
+
+export type CategoryId = (typeof CATEGORIES)[number]["id"];
+
+export type Collection = {
+  number: string; // "003"
+  name: string; // "Udemy"
+  season: string; // "25–26"
+};
+
+export type Product = {
+  kind: "product";
+  slug: string;
+  number: string; // style number shown on the card, e.g. "002"
+  name: string;
+  label: string; // the company or context, like a brand name on a card
+  role: string;
+  category: CategoryId;
+  collection: Collection;
+  price: { value: string; qualifier?: string };
+  summary: string;
+  details: string[]; // the problem
+  composition: string[]; // the decision and its tradeoffs
+  sizing: { label: string; value: string }[]; // team, timeline, scope
+  care: string[]; // what it taught
+  links?: { label: string; href: string }[];
+  pairsWith: string[]; // slugs of related products
+};
+
+export type Look = {
+  kind: "look";
+  slug: string;
+  title: string;
+  caption: string;
+  body: string[];
+  image?: { src: string; alt: string };
+  pairsWith: string[];
+};
+
+export type Item = Product | Look;
