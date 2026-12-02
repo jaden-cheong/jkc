@@ -97,7 +97,8 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
 
       {product.gallery && product.gallery.length > 0 && (
         <section className="mt-24">
-          <h2 className="eyebrow mb-8">{product.galleryTitle ?? "In use"}</h2>
+          <h2 className={`eyebrow ${product.galleryNote ? "mb-2" : "mb-8"}`}>{product.galleryTitle ?? "In use"}</h2>
+          {product.galleryNote && <p className="mb-8 text-sm text-muted">{product.galleryNote}</p>}
           {product.galleryLayout === "grid" ? (
             <ul className="grid gap-x-6 gap-y-10 md:grid-cols-2">
               {product.gallery.map((shot) => (

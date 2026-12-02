@@ -156,6 +156,25 @@ export const products: Product[] = [
       { label: "Scope", value: "Primary converting page, peak-revenue week" },
     ],
     care: ["Find what each function is truly protecting, then build the path that protects the shared outcome."],
+    galleryLayout: "grid",
+    gallery: [
+      {
+        src: "/products/udemy/bfcm-hero.webp",
+        alt: "The Udemy Black Friday and Cyber Monday Sale page: hero and five numbered hot topics",
+        caption: "One message up top, then five numbered topics instead of a wall of offers.",
+      },
+      {
+        src: "/products/udemy/bfcm-bundle.webp",
+        alt: "A topic section with a two-course bundle and an Add all to cart button",
+        caption: "Each topic leads with a bundle, built from the existing course and bundle components.",
+      },
+      {
+        src: "/products/udemy/bfcm-plan.webp",
+        alt: "A Personal Plan subscription banner at the end of the page",
+        caption: "The subscription path closes the page, for learners who want more than one course.",
+      },
+    ],
+    galleryNote: "Udemy's campaign page as it looks today, which may differ from the version that shipped in 2025. Instructor and model photos blurred.",
     pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
   },
   {
