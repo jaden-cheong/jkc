@@ -25,7 +25,12 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="eyebrow ml-auto">
+        <div className="eyebrow ml-auto flex gap-6">
+          {site.resumeUrl && (
+            <a href={site.resumeUrl} className="hover:underline underline-offset-4">
+              Résumé
+            </a>
+          )}
           <BagLink />
         </div>
       </div>

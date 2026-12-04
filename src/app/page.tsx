@@ -25,7 +25,7 @@ export default function Home() {
   return (
     <>
       {/* Full-bleed hero: a Lookbook photo fills the space, text sits on a dark fade for contrast. */}
-      <section className="relative isolate flex min-h-[62vh] items-end overflow-hidden bg-ink text-paper sm:min-h-[68vh]">
+      <section className="relative isolate flex min-h-[52vh] items-end overflow-hidden bg-ink text-paper sm:min-h-[46vh]">
         <Image
           src={HERO.src}
           alt={HERO.alt}
@@ -35,7 +35,7 @@ export default function Home() {
           className="-z-10 object-cover object-[50%_60%]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/30 to-black/0" />
-        <div className="mx-auto grid w-full max-w-[1440px] items-end gap-8 px-4 py-12 sm:grid-cols-2 sm:px-8 sm:py-16">
+        <div className="mx-auto grid w-full max-w-[1440px] items-end gap-8 px-4 py-10 sm:grid-cols-2 sm:px-8 sm:py-12">
           <div>
             <p className="eyebrow mb-6 text-paper/80">
               Collection 004 · Winter 2026
@@ -46,8 +46,10 @@ export default function Home() {
           </div>
           <div className="space-y-6 sm:justify-self-end sm:text-right">
             <p className="max-w-sm text-sm text-paper/85 sm:ml-auto">
-              {site.owner}, product manager. I find where people get stuck,
-              figure out why, and test my way to what fixes it.
+              <span className="font-medium text-paper">{site.owner}.</span>{" "}
+              {site.role} I start from the user&apos;s problem, decide what&apos;s
+              worth building, and test my way to what works, across AI products,
+              marketplaces, fintech and a 0→1 app of my own.
             </p>
             <Link
               href="/shop"
@@ -58,8 +60,21 @@ export default function Home() {
           </div>
         </div>
       </section>
+      {/* Proof strip: three headline results, readable before any scrolling. */}
+      <section aria-label="Headline results" className="border-b border-line">
+        <ul className="mx-auto grid max-w-[1440px] gap-4 px-4 py-6 sm:grid-cols-3 sm:px-8">
+          {site.proof.map((p) => (
+            <li key={p.value}>
+              <Link href={p.href} className="group block">
+                <p className="font-mono text-base text-accent group-hover:underline">{p.value}</p>
+                <p className="eyebrow mt-1 text-muted">{p.context}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-        <section className="py-16">
+        <section className="py-12">
           <div className="mb-8 flex items-baseline justify-between">
             <h2 className="eyebrow">Featured</h2>
             <Link href="/shop" className="eyebrow text-muted hover:text-ink">

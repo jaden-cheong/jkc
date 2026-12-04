@@ -17,7 +17,7 @@ const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: { default: `${site.label} · ${site.owner}`, template: `%s · ${site.label}` },
-  description: "A product manager's portfolio, merchandised like a store. Every piece started as a problem: where people got stuck, what I tried, and what happened.",
+  description: "A product manager's portfolio, merchandised like a store. Every piece started as a problem: who had it, what I tried, and what happened.",
   openGraph: { siteName: site.label, type: "website" },
   twitter: { card: "summary_large_image" },
 };
