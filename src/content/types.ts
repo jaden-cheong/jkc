@@ -36,8 +36,8 @@ export type Prd = {
   next?: string[];
 };
 
-// Jaden's own review of a project. Stars are how successful Jaden thinks it
-// was; the text says why, and what Jaden would do differently.
+// Jaden's own retro on a project: the text says how it went, why, and what Jaden
+// would do differently. Stars stay in the data but are no longer shown.
 export type Review = {
   stars: 1 | 2 | 3 | 4 | 5;
   headline: string;

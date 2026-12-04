@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { Grid, Price } from "@/components/cards";
 import { ProductArt } from "@/components/product-art";
 import { PrdDoc } from "@/components/prd";
-import { ReviewBlock, Stars } from "@/components/review";
+import { ReviewBlock } from "@/components/review";
 import { AddToBag } from "@/components/bag-ui";
 import { site } from "@/content/site";
 import { categoryLabel, getProduct, getRelated, products } from "@/lib/store";
+import type { Product } from "@/content/types";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -31,6 +32,38 @@ function Accordion({ title, children, open = false }: { title: string; children:
   );
 }
 
+// The 30-second read: problem, what I did, result, and who/when, open at the top
+// of the page so nobody has to click to get the story. The full spec sits below.
+function AtAGlance({ product }: { product: Product }) {
+  if (product.category === "reading") return null;
+  const did = product.prd?.solution?.[0] ?? product.composition[0];
+  const result = product.prd?.outcome?.[0] ?? product.composition[product.composition.length - 1];
+  const rows = [
+    { label: "Problem", text: product.summary },
+    { label: "What I did", text: did },
+    { label: "Result", text: result },
+  ].filter((r) => r.text);
+  const facts = product.sizing.filter((s) => s.label === "Team" || s.label === "Timeline");
+  return (
+    <section aria-label="At a glance" className="mt-6 border-t border-line pt-5">
+      <h2 className="eyebrow mb-4">At a glance</h2>
+      <dl className="space-y-3 text-sm leading-relaxed">
+        {rows.map((r) => (
+          <div key={r.label} className="grid grid-cols-[6.5rem_1fr] gap-3">
+            <dt className="text-muted">{r.label}</dt>
+            <dd>{r.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {facts.length > 0 && (
+        <p className="mt-4 text-xs text-muted">
+          {facts.map((f) => f.value).join(" · ")}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
   const product = getProduct((await props.params).slug);
   if (!product) notFound();
@@ -43,18 +76,17 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
         <Link href="/shop">Shop</Link> / <Link href={`/shop?category=${product.category}`}>{categoryLabel(product.category)}</Link>
       </nav>
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-        <ProductArt product={product} large />
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        {/* On phones the words come first: title, result and At a glance sit above the image. */}
+        <div className="order-2 lg:order-1">
+          <ProductArt product={product} large />
+        </div>
+        <div className="order-1 lg:order-2 lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow text-muted">{product.label}</p>
           <h1 className="mt-2 text-3xl font-medium tracking-tight">{product.name}</h1>
           <p className="mt-1 text-sm text-muted">{product.role}</p>
           <div className="mt-4 text-base"><Price price={product.price} /></div>
-          {product.review && (
-            <a href="#review" className="mt-2 inline-flex items-center gap-2 text-sm text-muted hover:text-ink">
-              <Stars value={product.review.stars} size="text-sm" /> 1 review
-            </a>
-          )}
-          <p className="mt-6 text-sm leading-relaxed">{product.summary}</p>
+          {product.category === "reading" && <p className="mt-6 text-sm leading-relaxed">{product.summary}</p>}
+          <AtAGlance product={product} />
 
           <div className="mt-6 flex flex-wrap gap-3">
             <AddToBag from={product.slug} />
@@ -72,7 +104,7 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           <div className="mt-8 border-b border-line">
             {product.prd && (
               <a href="#spec" className="flex items-center justify-between border-t border-line py-4 eyebrow hover:text-accent">
-                Read the spec <span className="text-base">↓</span>
+                Read the full spec <span className="text-base">↓</span>
               </a>
             )}
             {!product.prd && product.details.length > 0 && (
@@ -103,9 +135,6 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
               </Accordion>
             )}
           </div>
-          <p className="mt-4 font-mono text-xs text-muted">
-            Style ID {product.collection.number}-{product.number} · {product.collection.name} {product.collection.season}
-          </p>
         </div>
       </div>
 

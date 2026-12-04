@@ -26,19 +26,10 @@ export function categoryLabel(id: CategoryId): string {
   return CATEGORIES.find((c) => c.id === id)?.label ?? id;
 }
 
-const COLUMNS = 4;
-const LOOK_SLOT = 2; // third tile of each row
-
-// Under "All", products fill the grid and at most one look sits in each row,
-// always in the same slot, so the page keeps reading as a store.
+// Under "All", the work comes first (projects, then books) and the Lookbook
+// follows, so a reviewer scanning the grid meets the projects before the photos.
 export function arrangeAll(): Item[] {
-  const out: Item[] = [];
-  const queue = [...looks];
-  for (const product of products) {
-    if (out.length % COLUMNS === LOOK_SLOT && queue.length) out.push(queue.shift()!);
-    out.push(product);
-  }
-  return out;
+  return [...products, ...looks];
 }
 
 export function itemsFor(filter: FilterId): Item[] {

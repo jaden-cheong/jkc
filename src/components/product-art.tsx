@@ -17,9 +17,6 @@ export function ProductArt({ product, large = false, hover = false }: { product:
           className="absolute inset-[14%] h-[72%] w-[72%] object-contain drop-shadow-[0_10px_14px_rgba(0,0,0,0.22)] transition-transform duration-500 group-hover:-translate-y-1"
         />
         <span className="eyebrow absolute top-4 left-4 text-muted">{categoryLabel(product.category)}</span>
-        <span className="eyebrow absolute bottom-4 left-4">
-          {product.collection.number} · {product.number}
-        </span>
       </div>
     );
   }

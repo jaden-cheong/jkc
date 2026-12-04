@@ -127,7 +127,7 @@ export const products: Product[] = [
       headline: "The process is the product, for now",
       body: [
         "Killing two versions on purpose and testing ratings before building them saved weeks. It's live, and every big call is written down.",
-        "It loses a star because it hasn't been proven with real usage yet. Until wave-1 results are in, it's a well-reasoned bet.",
+        "The gap: it hasn't been proven with real usage yet. Until wave-1 results are in, it's a well-reasoned bet.",
       ],
       differently: ["Put the first version in front of real users sooner, before polishing the ranking flow."],
     },
@@ -283,7 +283,7 @@ export const products: Product[] = [
       headline: "On time, on the biggest week",
       body: [
         "It shipped on a date that couldn't move, lifted GMV, and the format was reused for later campaigns. The real win was getting design and engineering to the same answer.",
-        "One star off because a one-week campaign can't support a clean causal read.",
+        "The caveat: a one-week campaign can't support a clean causal read.",
       ],
       differently: ["Agree on the success metric and its measurement plan before the build, not during the campaign."],
     },
@@ -361,7 +361,7 @@ export const products: Product[] = [
       headline: "Small changes, real retention",
       body: [
         "Watching session recordings changed the diagnosis from intent to unfamiliarity, and the fix followed from that. Retention moved, and the fallback became the default.",
-        "One star off because the cancellation work never had mature measurement behind it.",
+        "The caveat: the cancellation work never had mature measurement behind it.",
       ],
       differently: ["Instrument the cancellation fallback from day one, so its impact can be stated, not just described."],
     },
@@ -475,7 +475,7 @@ export const products: Product[] = [
       stars: 2,
       headline: "Lost, and worth it",
       body: [
-        "The treatment lost, significantly, and was rolled back. Two stars for the result, but it changed how I design experiments more than any win.",
+        "The treatment lost, significantly, and was rolled back. It changed how I design experiments more than any win.",
       ],
       differently: ["Test reassurance, information and visual continuity separately, so a loss can say which one was wrong."],
     },
