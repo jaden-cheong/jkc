@@ -47,8 +47,9 @@ export default function Home() {
           <div className="space-y-6 sm:justify-self-end sm:text-right">
             <p className="max-w-sm text-sm text-paper/85 sm:ml-auto">
               <span className="font-medium text-paper">{site.owner}.</span>{" "}
-              {site.role} I find where people get stuck, figure out why, and
-              test my way to what fixes it.
+              {site.role} I start from the user&apos;s problem, decide what&apos;s
+              worth building, and test my way to what works, across AI products,
+              marketplaces, fintech and a 0→1 app of my own.
             </p>
             <Link
               href="/shop"
