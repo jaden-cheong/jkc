@@ -19,8 +19,28 @@ const EXPERIENCE = [
   ["ScribeUp", "Product Manager Intern", "2025"],
   ["Mucker Capital", "Venture Investor Analyst Intern", "2025"],
   ["PwC", "Economics and Policy Intern", "2024"],
-  ["Boston University", "BA Computer Science and Economics", "2022 – 26"],
 ];
+
+const EDUCATION = [
+  ["Boston University", "BA Computer Science and Economics, Minor in Business Administration", "2022 – 26"],
+];
+
+function Timeline({ title, rows }: { title: string; rows: string[][] }) {
+  return (
+    <div>
+      <h2 className="eyebrow mb-4">{title}</h2>
+      <dl className="divide-y divide-line border-y border-line text-sm">
+        {rows.map(([org, role, when]) => (
+          <div key={org} className="grid grid-cols-[1fr_auto] gap-1 py-3 sm:grid-cols-[12rem_1fr_auto]">
+            <dt className="font-medium">{org}</dt>
+            <dd className="hidden text-muted sm:block">{role}</dd>
+            <dd className="font-mono text-xs text-muted">{when}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -49,18 +69,8 @@ export default function AboutPage() {
             ))}
           </dl>
         </div>
-        <div>
-          <h2 className="eyebrow mb-4">Stockists</h2>
-          <dl className="divide-y divide-line border-y border-line text-sm">
-            {EXPERIENCE.map(([org, role, when]) => (
-              <div key={org} className="grid grid-cols-[1fr_auto] gap-1 py-3 sm:grid-cols-[12rem_1fr_auto]">
-                <dt className="font-medium">{org}</dt>
-                <dd className="hidden text-muted sm:block">{role}</dd>
-                <dd className="font-mono text-xs text-muted">{when}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        <Timeline title="Experience" rows={EXPERIENCE} />
+        <Timeline title="Education" rows={EDUCATION} />
       </section>
     </div>
   );
