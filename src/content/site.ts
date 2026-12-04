@@ -4,7 +4,7 @@ export const site = {
   tagline: "Product manager. I start with the problem and test my way to what works.",
   announcement: "Now open to product roles · New York",
   // The proof line: what a recruiter should know in the first ten seconds.
-  role: "Product manager at Deloitte. Before that, Udemy and ScribeUp.",
+  role: "AI product manager at Deloitte. Before that, Udemy and ScribeUp.",
   // Headline results shown on the home hero, as price tags. Each must match the résumé.
   proof: [
     { value: "~$3M annualized GMV", context: "Udemy", href: "/shop/empty-cart-recs" },

@@ -14,7 +14,7 @@ const HOW_I_WORK = [
 ];
 
 const EXPERIENCE = [
-  ["Deloitte", "Product Manager", "2026 –"],
+  ["Deloitte", "AI Product Manager", "2026 –"],
   ["Stamped", "Founder, PM and builder", "2026 –"],
   ["Udemy", "Associate Product Manager", "2025 – 26"],
   ["ScribeUp", "Product Manager Intern", "2025"],
