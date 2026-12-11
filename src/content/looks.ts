@@ -31,7 +31,7 @@ export const looks: Look[] = [
       "A runway show from the crowd",
       "Spinning a basketball in a sports store",
     ]),
-    pairsWith: ["bfcm-destination"],
+    pairsWith: ["gmv-reboot"],
   },
   {
     kind: "look",
@@ -93,7 +93,7 @@ export const looks: Look[] = [
       "Running is the one hobby with an honest metric. You either did the miles or you didn't.",
     ],
     image: { src: "/lookbook/race-day-1.webp", alt: "Four runners with medals and race bibs after a race" },
-    pairsWith: ["empty-cart-recs"],
+    pairsWith: ["gmv-reboot"],
   },
   {
     kind: "look",
