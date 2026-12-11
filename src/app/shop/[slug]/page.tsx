@@ -84,9 +84,19 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           <p className="eyebrow text-muted">{product.label}</p>
           <h1 className="mt-2 text-3xl font-medium tracking-tight">{product.name}</h1>
           <p className="mt-1 text-sm text-muted">{product.role}</p>
-          <div className="mt-4 text-base"><Price price={product.price} /></div>
+          {/* The call I made leads; the number follows as the receipt. */}
+          {product.decision && <p className="mt-5 text-lg leading-snug">{product.decision}</p>}
+          <div className="mt-3"><Price price={product.price} /></div>
           {product.category === "reading" && <p className="mt-6 text-sm leading-relaxed">{product.summary}</p>}
           <AtAGlance product={product} />
+          {product.howIDecide && product.howIDecide.length > 0 && (
+            <section aria-label="How I decided" className="mt-6 border-t border-line pt-5">
+              <h2 className="eyebrow mb-3">How I decided</h2>
+              <div className="space-y-2 text-sm leading-relaxed">
+                {product.howIDecide.map((t) => <p key={t}>{t}</p>)}
+              </div>
+            </section>
+          )}
 
           <div className="mt-6 flex flex-wrap gap-3">
             <AddToBag from={product.slug} />
@@ -137,6 +147,23 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
           </div>
         </div>
       </div>
+
+      {product.chapters && product.chapters.length > 0 && (
+        <section aria-label="Chapters" className="mt-24">
+          <h2 className="eyebrow mb-8">The bets that won</h2>
+          <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            {product.chapters.map((c, i) => (
+              <li key={c.title} className="border-t border-ink pt-4">
+                <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-2 text-xl font-medium tracking-tight">{c.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed">{c.problem}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{c.did}</p>
+                <p className="mt-3 font-mono text-sm text-accent">{c.result}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
       <PrdDoc product={product} />
 

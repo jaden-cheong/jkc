@@ -45,6 +45,15 @@ export type Review = {
   differently?: string[];
 };
 
+// One chapter of a larger story: a page that covers several bets (like the
+// GMV Reboot) lists each bet as a chapter with one rounded number.
+export type Chapter = {
+  title: string;
+  problem: string;
+  did: string;
+  result: string;
+};
+
 export type Product = {
   kind: "product";
   slug: string;
@@ -56,6 +65,9 @@ export type Product = {
   collection: Collection;
   price: { value: string; qualifier?: string };
   summary: string;
+  decision?: string; // the call I made, in one line; leads the product page
+  howIDecide?: string[]; // 2–3 first-person sentences on the judgment behind it
+  chapters?: Chapter[]; // for multi-bet stories, shown above the spec
   details: string[]; // the problem
   composition: string[]; // the decision and its tradeoffs
   sizing: { label: string; value: string }[]; // team, timeline, scope

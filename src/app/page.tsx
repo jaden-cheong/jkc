@@ -13,8 +13,8 @@ const HERO = {
 
 const FEATURED = [
   "stamped",
-  "empty-cart-recs",
-  "bfcm-destination",
+  "gmv-reboot",
+  "scribeup-onboarding",
   "contextual-auth-test",
 ];
 
@@ -60,14 +60,14 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Proof strip: three headline results, readable before any scrolling. */}
-      <section aria-label="Headline results" className="border-b border-line">
-        <ul className="mx-auto grid max-w-[1440px] gap-4 px-4 py-6 sm:grid-cols-3 sm:px-8">
-          {site.proof.map((p) => (
-            <li key={p.value}>
-              <Link href={p.href} className="group block">
-                <p className="font-mono text-base text-accent group-hover:underline">{p.value}</p>
-                <p className="eyebrow mt-1 text-muted">{p.context}</p>
+      {/* How I work: three beliefs, each with the result that backs it up. */}
+      <section aria-label="How I work" className="border-b border-line">
+        <ul className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:grid-cols-3 sm:px-8">
+          {site.beliefs.map((b) => (
+            <li key={b.text}>
+              <Link href={b.href} className="group block">
+                <p className="text-base font-medium leading-snug group-hover:underline">{b.text}</p>
+                <p className="mt-1 font-mono text-xs text-muted">{b.receipt}</p>
               </Link>
             </li>
           ))}

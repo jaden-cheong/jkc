@@ -60,6 +60,11 @@ export const products: Product[] = [
     price: { value: "100+ decisions logged", qualifier: "live product" },
     summary:
       "Travel advice is everywhere, but it's hard to know whose taste matches yours.",
+    decision: "Rank cities head to head instead of rating them, after a test showed most ratings measured consensus, not taste.",
+    howIDecide: [
+      "When a decision is expensive to undo, I test it first. When it's cheap, I make the call and move on.",
+      "Two versions of Stamped died that way, on purpose, before I wrote much code for either.",
+    ],
     details: [
       "After a solo trip to Iceland, friends kept asking me which stops were worth it, even with Reddit and every guide a search away. People trust recommendations from someone whose taste they know.",
       "The question: can that behavior become a product, the way Beli did it for restaurants?",
@@ -131,168 +136,119 @@ export const products: Product[] = [
       ],
       differently: ["Put the first version in front of real users sooner, before polishing the ranking flow."],
     },
-    pairsWith: ["ai-diligence-framework", "empty-cart-recs"],
+    pairsWith: ["ai-diligence-framework", "gmv-reboot"],
   },
   {
     kind: "product",
-    slug: "empty-cart-recs",
+    slug: "gmv-reboot",
     number: "002",
-    name: "The Empty-Cart Dead End",
+    name: "Rebooting a Stalled Purchase Funnel",
     label: "Udemy",
-    role: "Associate Product Manager",
+    role: "Associate Product Manager, with a principal PM for growth",
     category: "conversion",
     collection: UDEMY,
-    price: { value: "+2% net GMV", qualifier: "statistically significant" },
+    price: { value: "~$6M a year", qualifier: "three shipped tests, company estimates" },
     summary:
-      "1 in 5 shoppers hit an empty cart, and only about 5% found their way back to a course.",
+      "Udemy's consumer revenue needed a reboot, and the path to purchase had piled up dead ends, extra steps and too many buttons.",
+    decision: "Run many small, cheap bets on pages that already exist, and ship only what wins.",
+    howIDecide: [
+      "I look for the cheapest test that still answers the question. Most of our wins reused something Udemy already had, which meant more bets and faster learning.",
+      "A big redesign would have been one bet. Thirty small ones told us where the money actually was.",
+    ],
+    chapters: [
+      {
+        title: "The dead end",
+        problem: "About 1 in 5 shoppers reached an empty cart with nothing to do next.",
+        did: "Reused an existing recommendation unit instead of building a new model.",
+        result: "About $3M a year",
+      },
+      {
+        title: "The extra step",
+        problem: "About 1 in 5 people who added a whole bundle never reached their cart. A pop-up sat in the way.",
+        did: "Sent them straight to the cart.",
+        result: "About $1.5M a year, estimated",
+      },
+      {
+        title: "Too many buttons",
+        problem: "Course pages offered four buttons at once, so nobody knew which one was meant for them.",
+        did: "Co-wrote the spec and co-ran the tests for a price box with one clear choice at a time.",
+        result: "About $1.4M a year",
+      },
+      {
+        title: "The peak week",
+        problem: "Black Friday is Udemy's biggest week, and the sale page asked buyers to make too many decisions.",
+        did: "Led the campaign page end to end, built from existing parts on a date that couldn't move.",
+        result: "$100K+ in one week",
+      },
+    ],
     details: [
-      "About 1 in 5 users reached an empty cart. Only about 5% of them went on to add another course.",
-      "Hypothesis: a credible path back to discovery would lift browsing, checkout intent and GMV.",
+      "Udemy's consumer revenue needed a reboot. The path from browsing to buying had piled up friction: dead ends, extra steps and too many buttons.",
     ],
     composition: [
-      "Four options were on the table: a new cart-specific model, the existing model with bespoke UI, an existing recommendation unit as-is, or a richer discovery experience.",
-      "I chose to reuse an existing recommendation unit as the V0, personalized for signed-in users and generic for anonymous ones. It was the cheapest test that still answered the question.",
-      "Result: about +4% checkout intent and +2% net GMV in measured markets, both statistically significant, roughly $3M in annualized GMV.",
+      "With my manager, a principal PM for growth, I scored about 30 opportunities on impact, confidence and ease, then tested the cheapest first.",
+      "Three tests shipped as clear wins, worth about $6M a year in company estimates. I also led the Black Friday campaign page.",
     ],
     sizing: [
-      { label: "Team", value: "PM with engineering and data science" },
-      { label: "Timeline", value: "2025–26" },
-      { label: "Scope", value: "Consumer marketplace cart, 185M monthly visits" },
+      { label: "Team", value: "Two PMs, with design, engineering and data science" },
+      { label: "Timeline", value: "Jun 2025 – May 2026" },
+      { label: "Scope", value: "About 30 opportunities across a 185M-visit-a-month funnel" },
     ],
-    care: ["Earn complexity. Infrastructure and polish follow validated behavior, not the other way round."],
+    care: ["Small fixes to pages people already use beat new builds when the funnel is leaking."],
     galleryLayout: "grid",
     gallery: [
       {
         src: "/products/udemy/empty-cart.webp",
         alt: "Udemy's empty cart page with a 'Learners are viewing' course carousel",
-        caption: "The empty cart with a recommendation unit, as it looks on udemy.com today. The live page may have changed since my version shipped.",
+        caption: "The dead end, fixed: the empty cart with a recommendation unit.",
+      },
+      {
+        src: "/products/udemy/bfcm-hero.webp",
+        alt: "The Udemy Black Friday and Cyber Monday Sale page: hero and five numbered hot topics",
+        caption: "The peak week: one message up top, then five numbered topics instead of a wall of offers.",
       },
     ],
+    galleryNote: "Udemy's pages as they look today, which may differ from the versions that shipped. Instructor and model photos blurred.",
     image: { src: "/products/tiles/empty-cart-recs.webp", alt: "Udemy's empty cart with a recommendation unit" },
     prd: {
       status: "Shipped",
       problem: [
-        "About 1 in 5 users reached an empty cart, and only about 5% of them went on to add another course. The empty cart was a dead end.",
+        "Udemy's consumer revenue needed a reboot. The path from browsing to buying had piled up friction: dead ends, extra steps and too many buttons.",
       ],
-      hypothesis: "A credible path back to discovery would lift browsing, checkout intent and GMV.",
-      users: [
-        "Signed-in learners who emptied their cart or arrived with nothing in it.",
-        "Anonymous visitors in the same spot, with less history to personalize on.",
-      ],
+      users: ["Learners who came to Udemy ready to buy a course or a subscription, and got stuck on the way."],
       goals: [
-        { goal: "Turn the empty cart into a route back to discovery", metric: "Checkout intent" },
-        { goal: "Grow revenue, not just clicks", metric: "Net GMV, measured markets" },
+        { goal: "Grow consumer revenue", metric: "Net GMV, courses and subscriptions" },
+        { goal: "Learn fast, ship only what wins", metric: "Each bet tested against GMV guardrails" },
       ],
       solution: [
-        "Reuse an existing recommendation unit as the V0: personalized for signed-in learners, generic for anonymous ones. It was the cheapest test that still answered the question.",
+        "Score about 30 opportunities on impact, confidence and ease, then run the cheapest tests first on pages people already use.",
+        "Some calls were about pricing, not pages: we tested removing the free trial country by country, and recommended dropping it in 10 more countries for the holiday quarter.",
       ],
       alternatives: [
-        { option: "A new cart-specific recommendation model", verdict: "Not for V0. Expensive to build before knowing the surface works." },
-        { option: "The existing model with bespoke UI", verdict: "Not for V0. Design cost without new learning." },
-        { option: "A richer discovery experience", verdict: "Later, if the V0 proved the behavior." },
-      ],
-      outcome: [
-        "About +4% checkout intent and +2% net GMV in measured markets, both statistically significant. Roughly $3M in annualized GMV.",
-      ],
-    },
-    review: {
-      stars: 5,
-      headline: "Cheapest test, real money",
-      body: [
-        "Reusing an existing unit answered the question in weeks instead of quarters, and the result was statistically significant on GMV, not just clicks.",
-      ],
-      differently: ["Plan the follow-up (a cart-specific model or richer discovery) before the V0 ships, so the win compounds."],
-    },
-    pairsWith: ["contextual-auth-test", "bfcm-destination"],
-  },
-  {
-    kind: "product",
-    slug: "bfcm-destination",
-    number: "003",
-    name: "Too Many Choices at Peak Sale",
-    label: "Udemy",
-    role: "Associate Product Manager",
-    category: "conversion",
-    collection: UDEMY,
-    price: { value: "$100K+ GMV lift", qualifier: "one-week campaign" },
-    summary:
-      "In Udemy's biggest week, ready-to-buy learners faced too many messages and decisions.",
-    details: [
-      "Black Friday and Cyber Monday is Udemy's biggest week. The sale journey had too many messages and too many decisions for users who already intended to buy.",
-    ],
-    composition: [
-      "Design wanted a distinct campaign experience. Engineering needed reusable components and low infrastructure risk. Both were right about what they were protecting.",
-      "The resolution: a distinct page structure and merchandising sequence, built on existing course, bundle, subscription and discovery components.",
-      "Shipped on time, with a six-figure lift in consumer GMV over the one-week campaign. The format was reused for later campaigns.",
-    ],
-    sizing: [
-      { label: "Team", value: "Design, engineering, data science, marketing" },
-      { label: "Timeline", value: "Fixed launch date, BFCM 2025" },
-      { label: "Scope", value: "Primary converting page, peak-revenue week" },
-    ],
-    care: ["Find what each function is truly protecting, then build the path that protects the shared outcome."],
-    galleryLayout: "grid",
-    gallery: [
-      {
-        src: "/products/udemy/bfcm-hero.webp",
-        alt: "The Udemy Black Friday and Cyber Monday Sale page: hero and five numbered hot topics",
-        caption: "One message up top, then five numbered topics instead of a wall of offers.",
-      },
-      {
-        src: "/products/udemy/bfcm-bundle.webp",
-        alt: "A topic section with a two-course bundle and an Add all to cart button",
-        caption: "Each topic leads with a bundle, built from the existing course and bundle components.",
-      },
-      {
-        src: "/products/udemy/bfcm-plan.webp",
-        alt: "A Personal Plan subscription banner at the end of the page",
-        caption: "The subscription path closes the page, for learners who want more than one course.",
-      },
-    ],
-    galleryNote: "Udemy's campaign page as it looks today, which may differ from the version that shipped in 2025. Instructor and model photos blurred.",
-    image: { src: "/products/tiles/bfcm-destination.webp", alt: "The Udemy Black Friday and Cyber Monday Sale page" },
-    prd: {
-      status: "Shipped",
-      problem: [
-        "Black Friday and Cyber Monday is Udemy's biggest week. The sale journey had too many messages and too many decisions for learners who already intended to buy.",
-      ],
-      users: ["High-intent learners arriving during the sale, many ready to buy more than one course."],
-      goals: [
-        { goal: "Make the sale page simpler to act on" },
-        { goal: "Grow revenue in the peak week", metric: "Consumer GMV over the campaign week" },
-        { goal: "Ship on a date that couldn't move", metric: "Live for BFCM 2025" },
-      ],
-      solution: [
-        "A distinct page structure and merchandising sequence: one message up top, five numbered topics that each lead with a bundle, and a subscription path to close.",
-        "Built on existing course, bundle, subscription and discovery components, so engineering risk stayed low on a fixed date.",
-      ],
-      alternatives: [
-        { option: "A fully custom campaign build", verdict: "Distinctive, but new infrastructure on a date that couldn't move." },
-        { option: "Existing components with no new structure", verdict: "Safe, but it wouldn't fix the cluttered journey." },
+        { option: "One big redesign of the purchase flow", verdict: "One bet, months to ship, and a loss would teach us little." },
+        { option: "New models and new surfaces", verdict: "Later, once cheap tests showed where the money was." },
       ],
       risks: [
-        "Fixed launch date at peak traffic, on the page that converts the most in the year.",
-        "Design and engineering were each protecting something real: a distinct experience and low infrastructure risk.",
+        "Short tests can overstate a win: some buyers would have bought anyway, just later. Annual numbers are company estimates, not measured results.",
       ],
       outcome: [
-        "Shipped on time, with a $100K+ lift in consumer GMV over the one-week campaign. The format was reused for later campaigns.",
+        "Three shipped wins worth about $6M a year in company estimates, plus a $100K+ lift in the Black Friday week.",
       ],
     },
     review: {
       stars: 4,
-      headline: "On time, on the biggest week",
+      headline: "Small bets add up",
       body: [
-        "It shipped on a date that couldn't move, lifted GMV, and the format was reused for later campaigns. The real win was getting design and engineering to the same answer.",
-        "The caveat: a one-week campaign can't support a clean causal read.",
+        "The program worked because the bets were cheap. Most wins reused something that existed, so a loss cost days, not quarters.",
+        "The caveat: several tests were short, so the yearly numbers are projections.",
       ],
-      differently: ["Agree on the success metric and its measurement plan before the build, not during the campaign."],
+      differently: ["Keep a holdout group on the biggest winners, so the yearly impact is measured, not projected."],
     },
-    pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
+    pairsWith: ["contextual-auth-test", "scribeup-onboarding"],
   },
   {
     kind: "product",
     slug: "scribeup-onboarding",
-    number: "004",
+    number: "003",
     name: "Users Who Didn't Get It",
     label: "ScribeUp",
     role: "Product Manager Intern",
@@ -301,6 +257,10 @@ export const products: Product[] = [
     price: { value: "+15% 30-day retention" },
     summary:
       "Bank-portal users left because they didn't understand the product, and cancelling was a black box.",
+    decision: "Treat confusion, not lack of interest, as the problem, and explain the product where users land.",
+    howIDecide: [
+      "I watch what people do before deciding what they want. Session recordings showed users were confused, not uninterested, and that changed the fix.",
+    ],
     details: [
       "Users arriving through bank portals didn't understand what ScribeUp did and left quickly. Session recordings showed unfamiliarity, not intent, was the problem.",
       "Cancellation had its own black box: some providers couldn't support one-click cancellation, and users couldn't tell how much work the fallback would take.",
@@ -365,12 +325,12 @@ export const products: Product[] = [
       ],
       differently: ["Instrument the cancellation fallback from day one, so its impact can be stated, not just described."],
     },
-    pairsWith: ["contextual-auth-test", "bfcm-destination"],
+    pairsWith: ["contextual-auth-test", "gmv-reboot"],
   },
   {
     kind: "product",
     slug: "ai-diligence-framework",
-    number: "005",
+    number: "004",
     name: "Judging AI Startups Consistently",
     label: "Mucker Capital",
     role: "Venture Investor Analyst Intern",
@@ -379,6 +339,10 @@ export const products: Product[] = [
     price: { value: "50+ startups evaluated" },
     summary:
       "Evaluating 50+ AI and SaaS startups needed one consistent product lens.",
+    decision: "Judge every startup on the same seven questions, built around trust and workflow fit, not the demo.",
+    howIDecide: [
+      "I judge an AI product by what happens after the demo: does it fit a real workflow, and can people trust what it produces?",
+    ],
     details: [
       "Early-stage AI products demo well. The question for investors is whether they survive contact with a real workflow.",
     ],
@@ -414,7 +378,7 @@ export const products: Product[] = [
   {
     kind: "product",
     slug: "contextual-auth-test",
-    number: "006",
+    number: "005",
     name: "The Sign-In Drop-Off",
     label: "Udemy",
     role: "Associate Product Manager",
@@ -423,6 +387,10 @@ export const products: Product[] = [
     price: { value: "−2% trial starts", qualifier: "significant, rolled back" },
     summary:
       "Only about 55% of people starting a trial made it through sign-in to checkout.",
+    decision: "Roll it back, and split the idea into three separate tests.",
+    howIDecide: [
+      "I'd rather lose a clean test than win a muddy one. This one changed three things at once, so the loss couldn't tell us which idea was wrong.",
+    ],
     details: [
       "About 81% of users dropped between the Personal Plan call-to-action and checkout. Only about 55% made it through sign-in to see checkout at all.",
       "Hypothesis: a contextual sign-in screen would keep the journey continuous and reinforce the plan's value.",
@@ -479,7 +447,7 @@ export const products: Product[] = [
       ],
       differently: ["Test reassurance, information and visual continuity separately, so a loss can say which one was wrong."],
     },
-    pairsWith: ["empty-cart-recs", "scribeup-onboarding"],
+    pairsWith: ["gmv-reboot", "scribeup-onboarding"],
   },
   book({
     slug: "an-apprenticeship",
