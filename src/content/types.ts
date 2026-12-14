@@ -68,6 +68,7 @@ export type Product = {
   decision?: string; // the call I made, in one line; leads the product page
   howIDecide?: string[]; // 2–3 first-person sentences on the judgment behind it
   chapters?: Chapter[]; // for multi-bet stories, shown above the spec
+  chaptersTitle?: string; // heading over the chapters; defaults to "The bets that won"
   details: string[]; // the problem
   composition: string[]; // the decision and its tradeoffs
   sizing: { label: string; value: string }[]; // team, timeline, scope

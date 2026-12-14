@@ -150,7 +150,7 @@ export default async function ProductPage(props: PageProps<"/shop/[slug]">) {
 
       {product.chapters && product.chapters.length > 0 && (
         <section aria-label="Chapters" className="mt-24">
-          <h2 className="eyebrow mb-8">The bets that won</h2>
+          <h2 className="eyebrow mb-8">{product.chaptersTitle ?? "The bets that won"}</h2>
           <ol className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {product.chapters.map((c, i) => (
               <li key={c.title} className="border-t border-ink pt-4">
