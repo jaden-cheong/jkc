@@ -57,7 +57,7 @@ export const products: Product[] = [
     role: "Founder, PM and builder",
     category: "zero-to-one",
     collection: STAMPED,
-    price: { value: "Payoff at 5 cities", qualifier: "was 10, now before sign-up" },
+    price: { value: "100+ decisions logged", qualifier: "live product" },
     summary:
       "Travel advice is everywhere, but it's hard to know whose taste matches yours.",
     decision:
@@ -111,6 +111,8 @@ export const products: Product[] = [
     galleryNote: "The live app, December 2026. Other people's names are blurred.",
     gallery: [
       { src: "/products/stamped/home.webp", alt: "Home: Tokyo, Seoul and Hong Kong stamps above a traveller type card", caption: "Home: your top stamps and your traveller type" },
+      { src: "/products/stamped/rank-bucket.webp", alt: "Ranking flow: a new Kyoto stamp asks How was it? Loved it, It was fine, or Not for me", caption: "Ranking, step 1: how was it?" },
+      { src: "/products/stamped/rank-details.webp", alt: "Ranking flow: optional details for Kyoto, who you went with, when, and what it was good for", caption: "Step 2: optional context, then head to head against your list" },
       { src: "/products/stamped/picks.webp", alt: "Picks for you: Kyoto as top pick, then Reykjavík, Shanghai and Denpasar", caption: "Picks from travellers with taste like yours" },
       { src: "/products/stamped/list.webp", alt: "A ranked list of cities with scores, hometown pinned above", caption: "Your list, ranked head to head" },
       { src: "/products/stamped/city.webp", alt: "Tokyo city page: community score locked at 4 of 5, friends 9.7, you 10.0", caption: "The community score stays hidden until 5 people rank a city" },
